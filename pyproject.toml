@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdfmd"
-version = "1.6.1"
+version = "1.7.0"
 description = "Fast, local, privacy-first PDF to Markdown converter with OCR, multi-language support, table detection, and math preservation"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -67,6 +67,14 @@ full = [
     "ocrmypdf>=15.0.0",
 ]
 
+# Granite Docling V2 engine (pdfmd-granite): Apple silicon only
+granite = [
+    "mlx-vlm==0.8.2",
+    "docling-core>=2.109.0",
+    "huggingface_hub",
+    "Pillow>=10.0.0",
+]
+
 # Development tools
 dev = [
     "pytest>=7.4.0",
@@ -77,6 +85,7 @@ dev = [
 
 [project.scripts]
 pdfmd = "pdfmd.cli:main"
+pdfmd-granite = "pdfmd.granite:main"
 
 [project.urls]
 Homepage = "https://github.com/M1ck4/pdfmd"

@@ -670,6 +670,26 @@ Configuration stored at: `~/.pdfmd_gui.json`
 
 ---
 
+### 🪨 Granite Docling V2 engine (`pdfmd-granite`)
+
+A second, optional engine for pages the text-layer pipeline cannot read well: scans,
+photographed pages, fill-in forms with checkboxes, and tables with multi-row headers.
+It renders each page and runs IBM's [Granite Docling V2](https://huggingface.co/ibm-granite/granite-docling-v2-500m-mlx)
+vision-language model (Apache 2.0) locally through MLX, then writes Markdown and a
+structured JSON `DoclingDocument` (every text, table cell, form item, and picture with
+its type, bounding box, and page). Apple silicon only; about 1 to 10 seconds a page.
+
+```bash
+pip install "pdfmd[granite]"
+pdfmd-granite --download              # one time: fetches the 500M weights (~1.1 GB)
+pdfmd-granite scan.pdf -o out/        # writes out/scan.md and out/scan.json
+pdfmd-granite big.pdf --pages 1-3 --model 2b
+```
+
+After `--download`, runs are offline: the model loads with the Hugging Face hub in
+offline mode. Weights live under `~/.local/share/pdfmd-docling/hf`
+(override with `PDFMD_GRANITE_HOME`). Each run prints one JSON summary line per file.
+
 ### 📟 Command-Line Interface
 
 #### Installation & Running
